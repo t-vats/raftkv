@@ -1,0 +1,24 @@
+# 3-node cluster. HTTP API on localhost:8001-8003.
+# Note: redirects point at container hostnames, so use the Go client or
+# `curl` against the leader (see /v1/status) when running from the host.
+x-node: &node
+  build: .
+  restart: unless-stopped
+  environment: {}
+services:
+  n1:
+    <<: *node
+    command: ["-id","n1","-cluster","n1=n1:7000@n1:8000,n2=n2:7000@n2:8000,n3=n3:7000@n3:8000"]
+    ports: ["8001:8000"]
+    volumes: ["n1:/data"]
+  n2:
+    <<: *node
+    command: ["-id","n2","-cluster","n1=n1:7000@n1:8000,n2=n2:7000@n2:8000,n3=n3:7000@n3:8000"]
+    ports: ["8002:8000"]
+    volumes: ["n2:/data"]
+  n3:
+    <<: *node
+    command: ["-id","n3","-cluster","n1=n1:7000@n1:8000,n2=n2:7000@n2:8000,n3=n3:7000@n3:8000"]
+    ports: ["8003:8000"]
+    volumes: ["n3:/data"]
+volumes: { n1: {}, n2: {}, n3: {} }

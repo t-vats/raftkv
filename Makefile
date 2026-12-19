@@ -1,0 +1,13 @@
+.PHONY: build test race demo bench-cluster lint docker
+build:
+	go build -o bin/ ./cmd/...
+test:
+	go test -count=1 ./...
+race:
+	go test -race -count=1 ./...
+demo:
+	./scripts/demo.sh
+lint:
+	gofmt -l . && go vet ./...
+docker:
+	docker compose up --build
