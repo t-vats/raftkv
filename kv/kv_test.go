@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_GITHUB_USERNAME/raftkv/kv"
-	"github.com/YOUR_GITHUB_USERNAME/raftkv/kv/client"
-	"github.com/YOUR_GITHUB_USERNAME/raftkv/raft"
+	"github.com/t-vats/raftkv/kv"
+	"github.com/t-vats/raftkv/kv/client"
+	"github.com/t-vats/raftkv/raft"
 )
 
 // testCluster runs n full replicas (Raft + KV + HTTP) in-process on a

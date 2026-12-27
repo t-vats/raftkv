@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/YOUR_GITHUB_USERNAME/raftkv/raft"
+	"github.com/t-vats/raftkv/raft"
 )
 
 type Op string

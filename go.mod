@@ -1,3 +1,3 @@
-module github.com/YOUR_GITHUB_USERNAME/raftkv
+module github.com/t-vats/raftkv
 
 go 1.22

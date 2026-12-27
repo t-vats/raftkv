@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/YOUR_GITHUB_USERNAME/raftkv/kv/client"
+	"github.com/t-vats/raftkv/kv/client"
 )
 
 func main() {
