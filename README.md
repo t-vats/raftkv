@@ -166,7 +166,7 @@ conservative laptop baseline; reproduce with `raftkv-bench -h`.
 The module path is a placeholder. After cloning:
 
 ```bash
-OLD=github.com/YOUR_GITHUB_USERNAME/raftkv; NEW=github.com/<you>/raftkv
+github.com/t-vats/raftkv
 grep -rl "$OLD" . | xargs sed -i.bak "s#$OLD#$NEW#g" && find . -name '*.bak' -delete
 ```
 
